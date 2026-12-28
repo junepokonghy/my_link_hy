@@ -12,7 +12,7 @@ export default function Home() {
           윤준석
         </h1>
         <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-          안녕하세요 바이브코딩 과목을 수강 중인 대학생입니다.
+          한양대학교 경영학부 재학생 윤준석입니다.
         </p>
       </section>
     </main>

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "윤준석 | 마이링크",
-  description: "안녕하세요 바이브코딩 과목을 수강 중인 대학생입니다.",
+  description: "한양대학교 경영학부 재학생 윤준석입니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
