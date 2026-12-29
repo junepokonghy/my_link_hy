@@ -1,29 +1,45 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, Source_Code_Pro } from "next/font/google";
+import { profileData } from "@/data/profile";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceCodePro = Source_Code_Pro({
+  variable: "--font-source-code-pro",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "윤준석 | 마이링크",
-  description: "한양대학교 경영학부 재학생 윤준석입니다.",
+  title: `${profileData.name} | 마이링크`,
+  description: profileData.bio,
+  openGraph: {
+    title: `${profileData.name} | 마이링크`,
+    description: profileData.bio,
+    type: "profile",
+    locale: "ko_KR",
+  },
+  twitter: {
+    card: "summary",
+    title: `${profileData.name} | 마이링크`,
+    description: profileData.bio,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-canvas text-ink overflow-x-clip">
+        {children}
+      </body>
     </html>
   );
 }
