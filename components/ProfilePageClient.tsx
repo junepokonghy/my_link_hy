@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import type { ProfileData } from "@/data/profile";
 import { ArrowUpIcon } from "./Icons";
 import { LinkCard } from "./LinkCard";
@@ -72,36 +73,41 @@ export function ProfilePageClient({ profile }: ProfilePageClientProps) {
               </p>
             </div>
 
-            {/* Signature inverted olive-charcoal code block */}
-            <div className="mt-4 overflow-x-auto rounded-md bg-surface-dark px-5 py-4 font-mono text-[13px] leading-[1.6] text-on-dark sm:text-[14px]">
-              <p className="text-ash">{"// profile.json"}</p>
-              <p>{"{"}</p>
-              <p className="pl-4">
-                <span className="text-accent-blue-soft">&quot;name&quot;</span>:{" "}
-                <span className="text-accent-green-soft">&quot;{profile.name}&quot;</span>,
-              </p>
-              <p className="pl-4">
-                <span className="text-accent-blue-soft">&quot;school&quot;</span>:{" "}
-                <span className="text-accent-green-soft">&quot;{profile.affiliation}&quot;</span>,
-              </p>
-              <p className="pl-4">
-                <span className="text-accent-blue-soft">&quot;location&quot;</span>:{" "}
-                <span className="text-accent-green-soft">&quot;{profile.location}&quot;</span>,
-              </p>
-              <p className="pl-4">
-                <span className="text-accent-blue-soft">&quot;focus&quot;</span>: [
-                {profile.tags.map((t, i) => (
-                  <span key={t.label}>
-                    <span className="text-accent-purple-soft">
-                      &quot;{t.label.replace(/^#/, "")}&quot;
-                    </span>
-                    {i < profile.tags.length - 1 ? ", " : ""}
-                  </span>
-                ))}
-                ]
-              </p>
-              <p>{"}"}</p>
-            </div>
+            {/* Clean profile summary grid replacing the raw JSON code block */}
+            <dl className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-hairline-soft bg-hairline-soft sm:grid-cols-2">
+              <div className="bg-surface-card px-4 py-3">
+                <dt className="text-xs font-semibold text-mute">이름</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-ink">
+                  {profile.name}
+                </dd>
+              </div>
+              <div className="bg-surface-card px-4 py-3">
+                <dt className="text-xs font-semibold text-mute">소속</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-ink">
+                  {profile.affiliation}
+                </dd>
+              </div>
+              <div className="bg-surface-card px-4 py-3">
+                <dt className="text-xs font-semibold text-mute">위치</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-ink">
+                  {profile.location}
+                </dd>
+              </div>
+              <div className="bg-surface-card px-4 py-3">
+                <dt className="text-xs font-semibold text-mute">관심 분야</dt>
+                <dd className="mt-1 flex flex-wrap gap-1.5">
+                  {profile.tags.map((t) => (
+                    <Badge
+                      key={t.label}
+                      variant="secondary"
+                      className="rounded-sm bg-surface-soft px-2 py-0.5 text-xs font-medium text-ink"
+                    >
+                      {t.label.replace(/^#/, "")}
+                    </Badge>
+                  ))}
+                </dd>
+              </div>
+            </dl>
           </section>
 
           {/* 01 LINKS */}

@@ -8,7 +8,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <a
-      href={project.href}
+      href={project.url}
       target="_blank"
       rel="noopener noreferrer"
       className="ph-card ph-card-link ph-focus group flex h-full flex-col p-5"

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Source_Code_Pro } from "next/font/google";
+import { IBM_Plex_Sans, Source_Code_Pro, Geist } from "next/font/google";
 import { profileData } from "@/data/profile";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const ibmPlexSans = IBM_Plex_Sans({
   variable: "--font-ibm-plex-sans",
@@ -35,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${ibmPlexSans.variable} ${sourceCodePro.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", ibmPlexSans.variable, sourceCodePro.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink overflow-x-clip">
         {children}

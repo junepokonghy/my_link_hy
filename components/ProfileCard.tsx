@@ -114,11 +114,11 @@ export function ProfileCard({ profile, onNotify }: ProfileCardProps) {
         </p>
         <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1">
           {profile.socials.map((social) => {
-            const isMail = social.href.startsWith("mailto:");
+            const isMail = social.url.startsWith("mailto:");
             return (
               <li key={social.name}>
                 <a
-                  href={social.href}
+                  href={social.url}
                   target={isMail ? undefined : "_blank"}
                   rel={isMail ? undefined : "noopener noreferrer"}
                   aria-label={
