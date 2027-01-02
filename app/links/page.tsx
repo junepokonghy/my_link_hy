@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkList } from "@/components/LinkList";
+import { LinksPageClient } from "@/components/LinksPageClient";
 import { SketchBadgeIcon } from "@/components/SketchBadgeIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,12 +39,7 @@ export default function LinksPage() {
       </header>
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-        <LinkList
-          links={mockLinks}
-          eyebrow="Links"
-          title="링크 목록"
-          headingId="links-page-heading"
-        />
+        <LinksPageClient initialLinks={mockLinks} />
       </main>
 
       <footer className="mt-auto bg-canvas">

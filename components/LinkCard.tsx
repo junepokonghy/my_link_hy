@@ -58,30 +58,32 @@ export function LinkCard({ link, className }: LinkCardProps) {
         size="sm"
         className="h-full rounded-md border border-hairline bg-surface-card py-5 ring-0 transition-colors duration-150 group-hover:border-ink group-hover:bg-surface-doc"
       >
-        <CardHeader className="grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3.5 gap-y-1 px-5">
-          <div className="row-span-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-hairline bg-surface-soft text-ink">
+        <CardHeader className="flex flex-row items-start gap-3.5 px-5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-hairline bg-surface-soft text-ink">
             {renderLinkIcon(link.icon)}
           </div>
 
-          <CardTitle className="flex min-w-0 flex-wrap items-center gap-2 text-[16px] leading-[1.4] font-semibold text-ink">
-            <span className="truncate whitespace-normal">{link.title}</span>
-            {link.badge ? (
-              <Badge
-                variant="secondary"
-                className="h-auto rounded-full bg-accent-blue-soft px-2 py-0.5 text-[11px] font-semibold tracking-wide text-link-blue uppercase"
-              >
-                {link.badge}
-              </Badge>
-            ) : null}
-          </CardTitle>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <CardTitle className="flex min-w-0 flex-wrap items-center gap-2 text-[16px] leading-[1.4] font-semibold text-ink">
+              <span className="break-words">{link.title}</span>
+              {link.badge ? (
+                <Badge
+                  variant="secondary"
+                  className="h-auto rounded-full bg-accent-blue-soft px-2 py-0.5 text-[11px] font-semibold tracking-wide text-link-blue uppercase"
+                >
+                  {link.badge}
+                </Badge>
+              ) : null}
+            </CardTitle>
 
-          <CardAction className="col-start-3 row-span-1 row-start-1 pt-0.5">
+            <CardDescription className="text-[14px] leading-[1.55] text-body">
+              {link.description}
+            </CardDescription>
+          </div>
+
+          <CardAction className="shrink-0 pt-0.5">
             <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-mute transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
           </CardAction>
-
-          <CardDescription className="col-start-2 col-span-2 text-[14px] leading-[1.55] text-body">
-            {link.description}
-          </CardDescription>
         </CardHeader>
       </Card>
       <span className="sr-only">

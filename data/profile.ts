@@ -51,7 +51,7 @@ export interface ProfileData {
 
 export const profileData: ProfileData = {
   name: "윤준석",
-  handle: "@junseok_yoon",
+  handle: "@junseok_yun",
   avatarInitial: "윤",
   statusText: "Open to Connect",
   location: "Seoul, KR",

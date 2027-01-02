@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import type { ProfileData } from "@/data/profile";
+import type { ProfileData, ProfileLink } from "@/data/profile";
+import { fetchLinksFromFirestore } from "@/lib/firestore-links";
+import { AddLinkDialog } from "./AddLinkDialog";
 import { ArrowUpIcon } from "./Icons";
 import { LinkCard } from "./LinkCard";
 import { ProfileCard } from "./ProfileCard";
@@ -15,8 +17,39 @@ interface ProfilePageClientProps {
 }
 
 export function ProfilePageClient({ profile }: ProfilePageClientProps) {
+  const [links, setLinks] = useState<ProfileLink[]>(profile.links);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  const reloadLinks = useCallback(async () => {
+    try {
+      const firestoreLinks = await fetchLinksFromFirestore();
+      if (firestoreLinks.length === 0) return;
+
+      setLinks((prev) => {
+        const firestoreIds = new Set(firestoreLinks.map((item) => item.id));
+        const remaining = prev.filter((item) => !firestoreIds.has(item.id));
+        return [...firestoreLinks, ...remaining];
+      });
+    } catch (error) {
+      console.error("Failed to fetch links from Firestore:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadLinks() {
+      if (!active) return;
+      await reloadLinks();
+    }
+
+    void loadLinks();
+
+    return () => {
+      active = false;
+    };
+  }, [reloadLinks]);
 
   const handleNotify = useCallback((message: string) => {
     setToastMessage(message);
@@ -28,6 +61,18 @@ export function ProfilePageClient({ profile }: ProfilePageClientProps) {
       timerRef.current = null;
     }, 2500);
   }, []);
+
+  const handleAddLink = useCallback(
+    (newLink: ProfileLink) => {
+      setLinks((prev) => [
+        newLink,
+        ...prev.filter((item) => item.id !== newLink.id),
+      ]);
+      void reloadLinks();
+      handleNotify(`"${newLink.title}" 링크가 추가되었습니다.`);
+    },
+    [handleNotify, reloadLinks]
+  );
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -112,20 +157,23 @@ export function ProfilePageClient({ profile }: ProfilePageClientProps) {
 
           {/* 01 LINKS */}
           <section aria-labelledby="links-heading" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-hairline pb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2.5">
               <h2
                 id="links-heading"
                 className="text-[16px] font-bold tracking-wide text-ink uppercase sm:text-[18px]"
               >
                 01 · Links
               </h2>
-              <span className="font-mono text-[12px] font-medium text-mute">
-                {profile.links.length} items
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="font-mono text-[12px] font-medium text-mute">
+                  {links.length} items
+                </span>
+                <AddLinkDialog onAddLink={handleAddLink} />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {profile.links.map((link) => (
+              {links.map((link) => (
                 <LinkCard key={link.id} link={link} />
               ))}
             </div>

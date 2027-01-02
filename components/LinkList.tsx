@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -9,6 +10,7 @@ interface LinkListProps {
   eyebrow?: string;
   title?: string;
   headingId?: string;
+  headerAction?: ReactNode;
   className?: string;
 }
 
@@ -17,13 +19,14 @@ export function LinkList({
   eyebrow,
   title,
   headingId = "links-heading",
+  headerAction,
   className,
 }: LinkListProps) {
-  const showHeader = Boolean(eyebrow || title);
+  const showHeader = Boolean(eyebrow || title || headerAction);
 
   return (
     <section
-      aria-labelledby={showHeader ? headingId : undefined}
+      aria-labelledby={eyebrow || title ? headingId : undefined}
       className={cn("flex flex-col gap-5", className)}
     >
       {showHeader ? (
@@ -44,12 +47,15 @@ export function LinkList({
                 </h1>
               ) : null}
             </div>
-            <Badge
-              variant="outline"
-              className="border-hairline bg-surface-soft px-2.5 py-0.5 font-mono text-xs font-medium text-mute"
-            >
-              {links.length} items
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge
+                variant="outline"
+                className="border-hairline bg-surface-soft px-2.5 py-0.5 font-mono text-xs font-medium text-mute"
+              >
+                {links.length} items
+              </Badge>
+              {headerAction}
+            </div>
           </div>
           <Separator className="bg-hairline" />
         </div>
